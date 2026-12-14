@@ -1,0 +1,47 @@
+name: learniva
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    # MYSQL_ROOT_PASSWORD (and the Django variables) come from .env.
+    env_file:
+      - .env
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      # Named volume: data survives `docker compose down` / `up`.
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # $$ escapes the variable for Compose: the shell inside the container
+      # substitutes it, Compose does not. -h 127.0.0.1 (not localhost) makes
+      # the check wait for the real TCP server, not the temporary one used
+      # during first-time initialisation.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: learniva-web:dev
+    restart: unless-stopped
+    # Migrations and collectstatic run on start (entrypoint.sh), not on build.
+    command: ["sh", "/app/entrypoint.sh", "python", "manage.py", "runserver", "0.0.0.0:8000"]
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        # Plain depends_on only waits for the container to start; the database
+        # needs the healthcheck to actually accept connections.
+        condition: service_healthy
+
+volumes:
+  mysql_data:
