@@ -1,0 +1,34 @@
+# Version control
+.git
+.gitignore
+
+# Local secrets and virtual environments
+.env
+.env.*
+!.env.example
+.venv
+venv
+env
+
+# Python bytecode and caches
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.coverage
+htmlcov
+
+# Local databases, dumps and certificates
+*.sqlite3
+db.sqlite3
+dump.sql
+data.json
+cert.crt
+cert.key
+
+# Generated at container start
+staticfiles
+media
+
+# Docs are not needed inside the image
+README.md
