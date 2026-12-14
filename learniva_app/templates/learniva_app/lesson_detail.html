@@ -1,0 +1,77 @@
+{% extends 'learniva_app/base.html' %}
+
+{% block title %}{{ lesson.title }} | Learniva{% endblock %}
+
+{% block content %}
+
+    <a href="{% url 'course_detail' lesson.courses_course.course_id %}" class="back-link">
+        &larr; Назад до курсу: "{{ lesson.courses_course.title }}"
+    </a>
+
+    <div class="lesson-container">
+        <div class="lesson-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+                <span class="lesson-badge">Урок №{{ lesson.order_number }}</span>
+                <h1 style="margin-top: 5px;">{{ lesson.title }}</h1>
+            </div>
+            {% if is_teacher %}
+            <div class="lesson-actions" style="display: flex; gap: 10px;">
+                <a href="{% url 'edit_lesson' lesson.lessons_id %}" class="btn" style="background-color: #f39c12; color: white; text-decoration: none; padding: 8px 16px; border-radius: 5px;">Редагувати</a>
+                <a href="{% url 'delete_lesson' lesson.lessons_id %}" class="btn-danger" style="background-color: #e74c3c; color: white; text-decoration: none; padding: 8px 16px; border-radius: 5px;">Видалити</a>
+            </div>
+            {% endif %}
+            </div>
+
+            {% if lesson.video_url %}
+                <div class="video-section">
+                    <h3>Відеоматеріал</h3>
+                    <div class="video-wrapper">
+                        {% if lesson.embed_url %}
+                            <iframe src="{{ lesson.embed_url }}" title="{{ lesson.title }}"
+                                frameborder="0" allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                        {% else %}
+                            <p>Посилання на відео: <a href="{{ lesson.video_url }}" target="_blank" rel="noopener">{{ lesson.video_url }}</a></p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+        <div class="lesson-body" style="margin-top: 20px;">
+            <h3>Зміст уроку</h3>
+            <div class="lesson-content">
+                {% if lesson.content %}
+                    {{ lesson.content|linebreaks }}
+                {% else %}
+                    <p class="empty-text">Опис або конспект до цього уроку відсутній.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+
+        <div class="tests-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="margin: 0;">Тестування за матеріалом</h3>
+                {% if is_teacher %}
+                <a href="{% url 'add_test' lesson.lessons_id %}" class="btn" style="background-color: #27ae60; color: white; text-decoration: none; padding: 8px 16px; border-radius: 5px;">+ Додати тест</a>
+                {% endif %}
+            </div>
+
+            {% if tests %}
+                <ul class="tests-list" style="list-style: none; padding: 0;">
+                    {% for test in tests %}
+                        <li class="test-item" style="display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 12px 18px; border-radius: 6px; margin-bottom: 10px; border: 1px solid #e9ecef;">
+                            <span><strong>{{ test.title }}</strong> (Питань: {{ test.questions_count|default:"—" }})</span>
+                            <a href="{% url 'test_detail' test.test_id %}" class="btn" style="background-color: #3498db; color: white; text-decoration: none; padding: 6px 14px; border-radius: 4px;">Пройти тест</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty-text">До цього уроку ще немає тестів.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

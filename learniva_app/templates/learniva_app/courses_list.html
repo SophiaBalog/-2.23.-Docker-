@@ -1,0 +1,26 @@
+{% extends 'learniva_app/base.html' %}
+
+{% block title %}Список курсів | Learniva{% endblock %}
+
+{% block content %}
+    <h1>Доступні курси</h1>
+    
+    <div class="courses-grid">
+    {% for course in courses %}
+        <div class="course-card">
+            <h3>{{ course.title }}</h3>
+            <p><strong>Категорія:</strong> {{ course.category|default:"Без категорії" }}</p>
+            <p>{{ course.description|truncatewords:20 }}</p>
+            <div class="card-actions">
+                <a href="{% url 'course_detail' course.course_id %}" class="btn">Переглянути</a>
+                {% if is_teacher %}
+                <a href="{% url 'course_delete' course.course_id %}" class="btn-danger">Видалити</a>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p>Курсів поки немає.</p>
+    {% endfor %}
+    </div>
+{% endblock %}
+

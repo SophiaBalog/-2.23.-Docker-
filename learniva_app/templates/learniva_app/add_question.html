@@ -1,0 +1,11 @@
+{% extends 'learniva_app/base.html' %}
+{% block content %}
+    <a href="{% url 'lesson_detail' test.lessons_lessons_id %}">&larr; До уроку</a>
+    <h2>Нове питання для тесту «{{ test.title }}»</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" name="add_more" class="btn">Зберегти й додати ще</button>
+        <button type="submit" class="btn">Зберегти й завершити</button>
+    </form>
+{% endblock %}
