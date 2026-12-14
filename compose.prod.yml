@@ -1,0 +1,22 @@
+# Production-style override. Use it together with the base file:
+#
+#   docker compose -f compose.yml -f compose.prod.yml up -d --build
+#
+# Differences from the development stack: Gunicorn instead of runserver and
+# DEBUG forced off. Static files are collected by entrypoint.sh and served by
+# WhiteNoise, so no separate web server is needed for this demo.
+services:
+  web:
+    command:
+      - sh
+      - /app/entrypoint.sh
+      - gunicorn
+      - learniva.wsgi:application
+      - --bind
+      - 0.0.0.0:8000
+      - --workers
+      - "3"
+      - --access-logfile
+      - "-"
+    environment:
+      DJANGO_DEBUG: "0"

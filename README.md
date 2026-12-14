@@ -9,7 +9,7 @@ Learniva — навчальна платформа на Django: курси, ур
 
 - Python 3.13, Django 5.2
 - MySQL 8.4 (`mysqlclient`)
-- WhiteNoise для статики, Gunicorn у продакшн-варіанті
+- WhiteNoise для статики; Gunicorn у продакшн-варіанті (`compose.prod.yml`)
 - Docker Compose
 
 ## Швидкий старт
@@ -98,6 +98,17 @@ docker compose ps             # стан контейнерів і healthcheck
 
 Після зміни коду потрібно перезібрати образ (bind mount навмисно не
 використовується): `docker compose up -d --build`.
+
+## Продакшн-варіант (необов'язково)
+
+```bash
+docker compose -f compose.yml -f compose.prod.yml up -d --build
+```
+
+Тут замість `runserver` працює Gunicorn (3 воркери), а `DEBUG` примусово
+вимкнений. Статику збирає `entrypoint.sh`, віддає WhiteNoise — окремий
+nginx для цього демо не потрібен. Повернутися до режиму розробки:
+`docker compose up -d --force-recreate`.
 
 ## Перевірка «з чистої машини»
 
