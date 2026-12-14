@@ -113,9 +113,9 @@ docker compose up --build
 
 ```text
 $ docker compose ps
-NAME             IMAGE              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
-learniva-db-1    mysql:8.4          "docker-entrypoint.s…"   db        55 minutes ago   Up 55 minutes (healthy)   3306/tcp, 33060/tcp
-learniva-web-1   learniva-web:dev   "sh /app/entrypoint.…"   web       About a minute ago   Up About a minute       0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+NAME             IMAGE              COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+learniva-db-1    mysql:8.4          "docker-entrypoint.s…"   db        19 seconds ago  Up 18 seconds (healthy)  3306/tcp, 33060/tcp
+learniva-web-1   learniva-web:dev   "sh /app/entrypoint.…"   web       19 seconds ago  Up 8 seconds            0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
 ```
 
 ![Застосунок Learniva на localhost:8000](docs/learniva-app.jpg)
